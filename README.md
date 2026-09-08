@@ -6,27 +6,6 @@ analytic initial conditions, parameter files, solvers and rendering scripts
 used for the figures and supplementary movies. The calculations do not require
 downloaded research data, private storage or machine-specific paths.
 
-## Installation
-
-The verified runs used Python 3.13. Install the pinned packages in a clean
-environment:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-On Windows, use `.venv\Scripts\activate` in place of the second command.
-Network access is not used after the repository and Python packages have been
-installed.
-
-Contributors can install the pinned testing and static-analysis tools with:
-
-```bash
-python -m pip install -r requirements-dev.txt
-```
-
 ## Main reproduction
 
 Run the short deterministic integration and mode checks before the full job:
