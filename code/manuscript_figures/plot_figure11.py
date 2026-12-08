@@ -38,8 +38,6 @@ def plot(data, output):
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda value, pos: f"{value:g}"))
                 ax.yaxis.set_minor_locator(NullLocator())
                 ax.xaxis.set_minor_locator(NullLocator())
-                ax.set_axisbelow(True)
-                ax.grid(axis="y", which="major", color="#c8c8c8", linewidth=.5)
                 for variant, line, face, edge in [
                     ("dominant_only", (0, (3.5, 2.3)), "white", "#666666"),
                     ("first_order", "-", colour, colour),
