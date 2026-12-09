@@ -16,6 +16,8 @@ python code/manuscript_figures/plot_figure11.py --output figure11.pdf
 python code/manuscript_figures/plot_figure12.py --output figure12.pdf
 ```
 
+Figure 12 uses LaTeX with the `newtxtext` and `newtxmath` packages for its mathematical labels; install these to match the manuscript typography.
+
 The plots read the included tables and perform no time integration. Figure 11
 compares the PSE with three scalar solutions, each shown with and without the
 diagnostic counter-rotating component on the same scalar trajectory. The

@@ -19,7 +19,12 @@ def plot(data, output):
     style = {
         "font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
         "mathtext.fontset": "stix", "font.size": 10, "axes.labelsize": 11,
-        "xtick.labelsize": 10, "ytick.labelsize": 10, "axes.linewidth": 1.4,
+        "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9.5, "axes.linewidth": 1.4,
+        "text.latex.preamble": r"\usepackage{newtxtext,newtxmath}",
+        "xtick.direction": "out", "ytick.direction": "out", "xtick.top": False, "ytick.right": False,
+        "xtick.major.width": .64, "ytick.major.width": .64, "xtick.major.size": 2.24, "ytick.major.size": 2.24,
+        "legend.frameon": True, "legend.fancybox": False, "legend.edgecolor": "black", "legend.framealpha": 1.,
+        "savefig.dpi": 600, "savefig.facecolor": "white", "figure.facecolor": "white", "axes.facecolor": "white",
         "pdf.fonttype": 42, "ps.fonttype": 42,
     }
     with plt.rc_context(style):
@@ -31,8 +36,9 @@ def plot(data, output):
                   ms=4.8, mfc='white', mew=1.1, label='endpoint')
         guide_x = np.array([.010, .054])
         ax.loglog(guide_x, 86 * guide_x, '--', color='#777777', lw=1.05)
-        ax.text(.0185, 2.05, r'$\propto\epsilon$', color='#555555', fontsize=11)
+        ax.text(.0185, 2.05, r'$\propto\epsilon$', color='#555555', fontsize=11, usetex=True)
         ax.set(xlim=(.0069, .078), ylim=(.37, 11.5), xlabel=r'$\epsilon$', ylabel='NRE (%)')
+        ax.xaxis.label.set_usetex(True)
         ax.xaxis.set_major_locator(FixedLocator(x))
         ax.xaxis.set_major_formatter(FixedFormatter([format(value, '.3g') for value in x]))
         ax.yaxis.set_major_locator(FixedLocator([.5, 1, 2, 4, 8]))
