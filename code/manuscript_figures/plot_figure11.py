@@ -24,7 +24,7 @@ def plot(data, output):
     }
     with plt.rc_context(style):
         fig, axes = plt.subplots(2, 3, figsize=(134/25.4, 87/25.4), sharex=True, sharey="row")
-        fig.subplots_adjust(left=.099, right=.901, bottom=.145, top=.81, wspace=.21, hspace=.48)
+        fig.subplots_adjust(left=.099, right=.901, bottom=.145, top=.81, wspace=.21, hspace=.34)
         for row, end in enumerate((10, 50)):
             window = data[data.window == f"0-{end}IP"]
             pse = window[window.model == "PSE"].sort_values("vertical_mode")
