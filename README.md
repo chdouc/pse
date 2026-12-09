@@ -6,6 +6,33 @@ analytic initial conditions, parameter files, solvers and rendering scripts
 used for the figures and supplementary movies. The calculations do not require
 downloaded research data, private storage or machine-specific paths.
 
+## Current manuscript figures 11 and 12
+
+The plotting scripts and the numerical tables used for these two figures are
+provided in `code/manuscript_figures/`. From the repository root, run:
+
+```bash
+python code/manuscript_figures/plot_figure11.py --output figure11.pdf
+python code/manuscript_figures/plot_figure12.py --output figure12.pdf
+```
+
+Figure 12 uses LaTeX with the `newtxtext` and `newtxmath` packages for its mathematical labels; install these to match the manuscript typography.
+
+The plots read the included tables and perform no time integration. Figure 11
+compares the PSE with three scalar solutions, each shown with and without the
+diagnostic counter-rotating component on the same scalar trajectory. The
+complete reconstructed initial velocity matches the prescribed initial field;
+the dominant-only curves shown here are therefore not the same comparison as
+the dominant-only initialisation in manuscript figure 8. Figure 12 uses the
+four saved first-mode error pairs at fixed final slow time. Values in both CSV
+files are percentages; the dashed line in figure 12 is a visual guide.
+
+These plotting files reproduce the published figure data and layout. They do
+not themselves regenerate the underlying time integrations. In particular,
+the repository's earlier solver workflow is not asserted here to reproduce the
+matched-initialisation calculations for figure 11; packaging that complete
+workflow remains separate work.
+
 ## Main reproduction
 
 Run the short deterministic integration and mode checks before the full job:
@@ -211,10 +238,10 @@ metadata.
 
 ## Data availability
 
-All numerical data underlying the figures and supplementary movies can be
-generated from the equations, initial conditions and parameters in this
-repository. No external research dataset or precomputed numerical result is
-required.
+The included tables supply the plotted values for manuscript figures 11 and
+12. As noted above, the complete matched-initialisation integration workflow
+for figure 11 is not yet packaged here. The other workflows use the equations,
+initial conditions and parameters in this repository.
 
 ## License
 
